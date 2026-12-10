@@ -7,7 +7,7 @@ thread stacks, no writable static data, GCC 3.4.3) and therefore usable almost a
 
 It is the call core of [RetroTele](https://github.com/manojanasuri16/RetroTele), a Telegram
 client for Nokia S60 3rd Edition phones. On the N79 it carried real voice calls with the
-official Telegram apps. Everything here is plain C with **no sockets, no clock, no threads, no
+official Telegram apps. The newer call library 7.0.0 (DTLS-SRTP media, JSON signalling) is in [telegram-call7-c](https://github.com/manojanasuri16/telegram-call7-c), which reuses this engine's session and ICE code. Everything here is plain C with **no sockets, no clock, no threads, no
 malloc and no floating point**: you feed it datagrams and a millisecond clock, and drain an
 output queue. Porting to another platform means writing ~100 lines of socket glue.
 
@@ -156,7 +156,7 @@ byte access; no floating point.
 ## Known limitations
 
 - IPv4/UDP only, one reflector path per call, no TCP or TURN fallback, no ICE for host candidates beyond what the reflector path needs.
-- Needs the Telegram server to accept `2.7.7` (verified in Nov 2026); Telegram may change this at any time.
+- Needs the Telegram server to accept `2.7.7` (verified in Nov 2026). Telegram Desktop dropped 2.7.7 on 2026-12-03, so current official apps need the 7.0.0 path in [telegram-call7-c](https://github.com/manojanasuri16/telegram-call7-c). Telegram may change this at any time.
 - Video: send path expects Annex-B units from your encoder (baseline, `42e01f`, packetization mode 1); receive depacketizes to access units for your decoder. Only one H.264 format is offered.
 - The docs describe the behaviour of the official clients as observed/read in 2026; they will go stale.
 
