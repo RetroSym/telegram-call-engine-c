@@ -5,16 +5,16 @@ media-plane protocol of Telegram's call library "2.7.7" (the `tgcalls` generatio
 older libtgvoip "2.4.4" protocol, written for a 2008 phone (Nokia N79, 330 MHz ARM11, 64 KB
 thread stacks, no writable static data, GCC 3.4.3) and therefore usable almost anywhere.
 
-It is the call core of [RetroTele](https://github.com/manojanasuri16/RetroTele), a Telegram
+It is the call core of [RetroTele](https://github.com/RetroSym/RetroTele), a Telegram
 client for Nokia S60 3rd Edition phones. On the N79 it carried real voice calls with the
-official Telegram apps. The newer call library 7.0.0 (DTLS-SRTP media, JSON signalling) is in [telegram-call7-c](https://github.com/manojanasuri16/telegram-call7-c), which reuses this engine's session and ICE code. Everything here is plain C with **no sockets, no clock, no threads, no
+official Telegram apps. The newer call library 7.0.0 (DTLS-SRTP media, JSON signalling) is in [telegram-call7-c](https://github.com/RetroSym/telegram-call7-c), which reuses this engine's session and ICE code. Everything here is plain C with **no sockets, no clock, no threads, no
 malloc and no floating point**: you feed it datagrams and a millisecond clock, and drain an
 output queue. Porting to another platform means writing ~100 lines of socket glue.
 
 > Not affiliated with or endorsed by Telegram. You need your own `api_id`/`api_hash`, and the
 > Telegram API terms apply to anything you build on top. The MTProto side (phone.requestCall,
 > DH key exchange for the call key) is *not* part of this repo: see
-> [mtproto-py22](https://github.com/manojanasuri16/mtproto-py22) for a client that can do it.
+> [mtproto-py22](https://github.com/RetroSym/mtproto-py22) for a client that can do it.
 
 ## Status (honest version)
 
@@ -140,11 +140,11 @@ capture`. A handful of byte strings in `tests/test_video.c` are the first RTP/RT
 an official client's video stream (SPS/PPS, an RTCP sender report): protocol constants only.
 
 To use the code on Symbian S60 3rd Edition, build with the GnuPoc/GCCE toolchain from
-[symbian-s60v3-toolchain](https://github.com/manojanasuri16/symbian-s60v3-toolchain): add the
+[symbian-s60v3-toolchain](https://github.com/RetroSym/symbian-s60v3-toolchain): add the
 `src/*.c` files to an `.mmp` (`c277_crypto.c` already `#include`s `callproto_crypto.c`: do not
 list that file twice). RetroTele does this in its `tgcallaudio.exe` helper (see
-[symbian-s60v3-media-notes](https://github.com/manojanasuri16/symbian-s60v3-media-notes) for
-its audio side and [opus-symbian-s60](https://github.com/manojanasuri16/opus-symbian-s60) for
+[symbian-s60v3-media-notes](https://github.com/RetroSym/symbian-s60v3-media-notes) for
+its audio side and [opus-symbian-s60](https://github.com/RetroSym/opus-symbian-s60) for
 the codec). The Symbian build was **not** redone from this repository layout.
 
 ## Design rules that keep it portable
@@ -156,7 +156,7 @@ byte access; no floating point.
 ## Known limitations
 
 - IPv4/UDP only, one reflector path per call, no TCP or TURN fallback, no ICE for host candidates beyond what the reflector path needs.
-- Needs the Telegram server to accept `2.7.7` (verified in Nov 2026). Telegram Desktop dropped 2.7.7 on 2026-12-03, so current official apps need the 7.0.0 path in [telegram-call7-c](https://github.com/manojanasuri16/telegram-call7-c). Telegram may change this at any time.
+- Needs the Telegram server to accept `2.7.7` (verified in Nov 2026). Telegram Desktop dropped 2.7.7 on 2026-12-03, so current official apps need the 7.0.0 path in [telegram-call7-c](https://github.com/RetroSym/telegram-call7-c). Telegram may change this at any time.
 - Video: send path expects Annex-B units from your encoder (baseline, `42e01f`, packetization mode 1); receive depacketizes to access units for your decoder. Only one H.264 format is offered.
 - The docs describe the behaviour of the official clients as observed/read in 2026; they will go stale.
 
@@ -169,4 +169,4 @@ SHA code is small-footprint table-based C written for this project (shared with 
 
 ## Part of the RetroArchive ecosystem
 
-Extracted from [RetroTele](https://github.com/manojanasuri16/RetroTele). All apps, guides and open-source repos are listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)); the build toolchain is [symbian-s60v3-toolchain](https://github.com/manojanasuri16/symbian-s60v3-toolchain).
+Extracted from [RetroTele](https://github.com/RetroSym/RetroTele). All apps, guides and open-source repos are listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)); the build toolchain is [symbian-s60v3-toolchain](https://github.com/RetroSym/symbian-s60v3-toolchain).
