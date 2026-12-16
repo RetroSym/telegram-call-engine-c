@@ -170,3 +170,7 @@ SHA code is small-footprint table-based C written for this project (shared with 
 ## Part of the RetroArchive ecosystem
 
 Extracted from [RetroTele](https://github.com/RetroSym/RetroTele). All apps, guides and open-source repos are listed on [RetroArchive](https://retrosym.github.io/RetroArchive/) (see the [Open source page](https://retrosym.github.io/RetroArchive/opensource/)); the build toolchain is [symbian-s60v3-toolchain](https://github.com/RetroSym/symbian-s60v3-toolchain).
+
+## Credit
+
+If you build on this, a link back to this repository is appreciated.
